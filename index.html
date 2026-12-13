@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Siti Sabina Musa</title>
+<meta name="description" content="Siti Sabina Musa, former Advocate and Solicitor now in research and academia, reading for a Master of Comparative Laws at IIUM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1b1b1a;
+    --soft:#55524b;
+    --paper:#faf8f3;
+    --line:#e4ded2;
+    --accent:#1f4857;
+    --accent-soft:#f0ece2;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Inter",system-ui,-apple-system,sans-serif;
+    font-size:18px;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:720px;margin:0 auto;padding:0 28px;}
+  header{padding:96px 0 40px;}
+  .eyebrow{
+    font-size:14px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    font-weight:600;
+    margin:0 0 18px;
+  }
+  h1{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:500;
+    font-size:clamp(40px,7vw,60px);
+    line-height:1.05;
+    letter-spacing:-.01em;
+    margin:0 0 20px;
+  }
+  .role{
+    font-size:20px;
+    color:var(--soft);
+    margin:0;
+    max-width:40ch;
+  }
+  .rule{height:1px;background:var(--line);border:0;margin:0;}
+  section{padding:46px 0;}
+  section + section{border-top:1px solid var(--line);}
+  h2{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:500;
+    font-size:15px;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin:0 0 22px;
+  }
+  p{margin:0 0 18px;}
+  p:last-child{margin-bottom:0;}
+  .lead{font-size:19px;}
+  ul.interests{
+    list-style:none;
+    margin:0;
+    padding:0;
+  }
+  ul.interests li{
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:18px;
+  }
+  ul.interests li:first-child{padding-top:0;}
+  ul.interests li:last-child{border-bottom:0;padding-bottom:0;}
+  .note{
+    background:var(--accent-soft);
+    border-radius:10px;
+    padding:20px 22px;
+    color:var(--soft);
+    font-size:16.5px;
+  }
+  a.mail{
+    display:inline-block;
+    font-size:20px;
+    color:var(--accent);
+    text-decoration:none;
+    border-bottom:2px solid var(--line);
+    padding-bottom:2px;
+    font-weight:500;
+    transition:border-color .2s ease;
+  }
+  a.mail:hover{border-color:var(--accent);}
+  footer{
+    padding:40px 0 70px;
+    color:var(--soft);
+    font-size:14px;
+  }
+  @media (max-width:520px){
+    body{font-size:17px;}
+    header{padding:64px 0 32px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Legal Research &amp; Writing</p>
+    <h1>Siti Sabina Musa</h1>
+    <p class="role">Former Advocate and Solicitor who has transitioned into research and academia. Currently reading for a Master of Comparative Laws at IIUM.</p>
+  </header>
+
+  <hr class="rule">
+
+  <section>
+    <h2>About</h2>
+    <p class="lead">Just a humble servant of Allah with a passion for seeking and sharing knowledge. IIUM is my alma mater, where I earned my Bachelor of Laws (LLB Hons) and where I am now reading for a Master of Comparative Laws, surrounded by wonderful friends, lecturers, and colleagues.</p>
+    <p>Alongside my studies I teach law subjects as a course instructor at IIUM Academy, and I work with my esteemed lecturers as a research assistant. As I settle into this postgraduate journey, my interest now rests mainly in constitutional and administrative law.</p>
+    <p>I also have two devoted research assistants working under me, Oki and Oni, my hardworking orange and black cats. May Allah guide us all, and may He forgive us always.</p>
+  </section>
+
+  <section>
+    <h2>Areas of Study</h2>
+    <ul class="interests">
+      <li>Comparative Law</li>
+      <li>Comparative Constitutional Law</li>
+      <li>International Law of the Sea</li>
+      <li>Islamic Law of Evidence</li>
+      <li>Cyber Law</li>
+      <li>Penology</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Writing</h2>
+    <p>A current project examines the Exclusive Economic Zone and the continental shelf under UNCLOS 1982, drawing on the 2016 South China Sea arbitration and what it means for Malaysia's maritime interests off Sabah and Sarawak.</p>
+    <p class="note">Published and accepted work will be listed here as it becomes available.</p>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>I am always glad to connect with students, researchers, and anyone with an interest in the law. Please feel free to write to me.</p>
+    <p><a class="mail" href="mailto:sabina.mys7@gmail.com">sabina.mys7@gmail.com</a></p>
+  </section>
+
+  <footer>
+    <p>&copy; <span id="year"></span> Siti Sabina Musa</p>
+  </footer>
+
+</div>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
