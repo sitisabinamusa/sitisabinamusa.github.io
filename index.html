@@ -7,127 +7,180 @@
 <meta name="description" content="Siti Sabina Musa, former Advocate and Solicitor now in research and academia, reading for a Master of Comparative Laws at IIUM.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#1b1b1a;
-    --soft:#55524b;
+    --soft:#56534c;
+    --faint:#8a857b;
     --paper:#faf8f3;
+    --panel:#f4f0e7;
     --line:#e4ded2;
     --accent:#1f4857;
-    --accent-soft:#f0ece2;
+    --accent-deep:#16343f;
+    --accent-soft:#eef0ec;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     margin:0;
-    background:var(--paper);
+    background:
+      radial-gradient(1200px 600px at 100% -10%, #fffdf8 0%, rgba(255,253,248,0) 60%),
+      var(--paper);
     color:var(--ink);
     font-family:"Inter",system-ui,-apple-system,sans-serif;
     font-size:18px;
     line-height:1.7;
     -webkit-font-smoothing:antialiased;
   }
-  .wrap{max-width:720px;margin:0 auto;padding:0 28px;}
-  header{padding:96px 0 40px;}
+  .topbar-accent{
+    position:fixed;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-deep));
+    z-index:50;
+  }
+  nav{
+    position:sticky;top:0;z-index:40;
+    backdrop-filter:saturate(1.2) blur(8px);
+    background:rgba(250,248,243,.78);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease;
+  }
+  nav.scrolled{border-bottom-color:var(--line);}
+  .nav-inner{
+    max-width:760px;margin:0 auto;padding:16px 28px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .nav-name{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:500;font-size:18px;letter-spacing:.01em;
+    color:var(--ink);text-decoration:none;
+  }
+  .nav-links{display:flex;gap:26px;}
+  .nav-links a{
+    font-size:13px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--faint);text-decoration:none;font-weight:500;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{color:var(--accent);}
+  .wrap{max-width:760px;margin:0 auto;padding:0 28px;}
+
+  header{padding:88px 0 48px;}
   .eyebrow{
-    font-size:14px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--accent);
-    font-weight:600;
-    margin:0 0 18px;
+    font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--accent);font-weight:600;margin:0 0 20px;
   }
   h1{
     font-family:"Fraunces",Georgia,serif;
-    font-weight:500;
-    font-size:clamp(40px,7vw,60px);
-    line-height:1.05;
-    letter-spacing:-.01em;
-    margin:0 0 20px;
+    font-weight:500;font-size:clamp(42px,8vw,66px);
+    line-height:1.02;letter-spacing:-.015em;margin:0 0 22px;
   }
-  .role{
-    font-size:20px;
-    color:var(--soft);
-    margin:0;
-    max-width:40ch;
-  }
-  .rule{height:1px;background:var(--line);border:0;margin:0;}
-  section{padding:46px 0;}
+  .role{font-size:20px;color:var(--soft);margin:0;max-width:40ch;}
+
+  section{padding:52px 0;position:relative;}
   section + section{border-top:1px solid var(--line);}
-  h2{
-    font-family:"Fraunces",Georgia,serif;
-    font-weight:500;
-    font-size:15px;
-    letter-spacing:.04em;
-    text-transform:uppercase;
-    color:var(--accent);
-    margin:0 0 22px;
+  .sec-label{
+    display:flex;align-items:baseline;gap:12px;margin:0 0 24px;
+  }
+  .sec-num{
+    font-family:"Fraunces",Georgia,serif;font-style:italic;
+    font-size:15px;color:var(--faint);
+  }
+  .sec-label h2{
+    font-family:"Fraunces",Georgia,serif;font-weight:500;
+    font-size:15px;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--accent);margin:0;
   }
   p{margin:0 0 18px;}
   p:last-child{margin-bottom:0;}
   .lead{font-size:19px;}
+  .lead::first-letter{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:500;
+    float:left;font-size:64px;line-height:.82;
+    padding:6px 12px 0 0;color:var(--accent);
+  }
+
   ul.interests{
-    list-style:none;
-    margin:0;
-    padding:0;
+    list-style:none;margin:0;padding:0;
+    display:grid;grid-template-columns:1fr 1fr;
+    gap:0 36px;
   }
   ul.interests li{
-    padding:14px 0;
-    border-bottom:1px solid var(--line);
-    font-size:18px;
+    padding:15px 0;border-bottom:1px solid var(--line);
+    font-size:18px;display:flex;align-items:center;gap:12px;
   }
-  ul.interests li:first-child{padding-top:0;}
-  ul.interests li:last-child{border-bottom:0;padding-bottom:0;}
+  ul.interests li::before{
+    content:"";width:6px;height:6px;border-radius:50%;
+    background:var(--accent);flex:none;opacity:.7;
+  }
+
   .note{
-    background:var(--accent-soft);
-    border-radius:10px;
-    padding:20px 22px;
-    color:var(--soft);
-    font-size:16.5px;
+    background:var(--accent-soft);border:1px solid var(--line);
+    border-radius:12px;padding:20px 22px;color:var(--soft);font-size:16.5px;
   }
+
   a.mail{
-    display:inline-block;
-    font-size:20px;
-    color:var(--accent);
-    text-decoration:none;
-    border-bottom:2px solid var(--line);
-    padding-bottom:2px;
-    font-weight:500;
-    transition:border-color .2s ease;
+    display:inline-block;font-size:21px;color:var(--accent);
+    text-decoration:none;border-bottom:2px solid var(--line);
+    padding-bottom:3px;font-weight:500;transition:border-color .2s ease;
   }
   a.mail:hover{border-color:var(--accent);}
+
   footer{
-    padding:40px 0 70px;
-    color:var(--soft);
-    font-size:14px;
+    padding:44px 0 72px;color:var(--faint);font-size:14px;
+    display:flex;justify-content:space-between;align-items:center;gap:16px;
+    border-top:1px solid var(--line);
   }
-  @media (max-width:520px){
+  footer a{color:var(--faint);text-decoration:none;}
+  footer a:hover{color:var(--accent);}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (max-width:560px){
     body{font-size:17px;}
-    header{padding:64px 0 32px;}
+    header{padding:60px 0 36px;}
+    .nav-links{display:none;}
+    ul.interests{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none;}
+    html{scroll-behavior:auto;}
   }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="topbar-accent"></div>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="#top">Siti Sabina Musa</a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#study">Study</a>
+      <a href="#writing">Writing</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
 
   <header>
-    <p class="eyebrow">Legal Research &amp; Writing</p>
+    <p class="eyebrow">Research, Writing &amp; Knowledge Sharing</p>
     <h1>Siti Sabina Musa</h1>
     <p class="role">Former Advocate and Solicitor who has transitioned into research and academia. Currently reading for a Master of Comparative Laws at IIUM.</p>
   </header>
 
-  <hr class="rule">
-
-  <section>
-    <h2>About</h2>
+  <section id="about" class="reveal">
+    <div class="sec-label"><span class="sec-num">01</span><h2>About</h2></div>
     <p class="lead">Just a humble servant of Allah with a passion for seeking and sharing knowledge. IIUM is my alma mater, where I earned my Bachelor of Laws (LLB Hons) and where I am now reading for a Master of Comparative Laws, surrounded by wonderful friends, lecturers, and colleagues.</p>
-    <p>Alongside my studies I teach law subjects as a course instructor at IIUM Academy, and I work with my esteemed lecturers as a research assistant. As I settle into this postgraduate journey, my interest now rests mainly in constitutional and administrative law.</p>
+    <p>Alongside my studies I teach law subjects as a course instructor at IIUM Academy, and I work with my esteemed lecturers as a research assistant. As I settle into this postgraduate journey, my interest now rests mainly in Constitutional and Administrative law.</p>
     <p>I also have two devoted research assistants working under me, Oki and Oni, my hardworking orange and black cats. May Allah guide us all, and may He forgive us always.</p>
   </section>
 
-  <section>
-    <h2>Areas of Study</h2>
+  <section id="study" class="reveal">
+    <div class="sec-label"><span class="sec-num">02</span><h2>Areas of Study</h2></div>
     <ul class="interests">
       <li>Comparative Law</li>
       <li>Comparative Constitutional Law</li>
@@ -138,23 +191,35 @@
     </ul>
   </section>
 
-  <section>
-    <h2>Writing</h2>
+  <section id="writing" class="reveal">
+    <div class="sec-label"><span class="sec-num">03</span><h2>Writing</h2></div>
     <p>A current project examines the Exclusive Economic Zone and the continental shelf under UNCLOS 1982, drawing on the 2016 South China Sea arbitration and what it means for Malaysia's maritime interests off Sabah and Sarawak.</p>
     <p class="note">Published and accepted work will be listed here as it becomes available.</p>
   </section>
 
-  <section>
-    <h2>Contact</h2>
+  <section id="contact" class="reveal">
+    <div class="sec-label"><span class="sec-num">04</span><h2>Contact</h2></div>
     <p>I am always glad to connect with students, researchers, and anyone with an interest in the law. Please feel free to write to me.</p>
     <p><a class="mail" href="mailto:sabina.mys7@gmail.com">sabina.mys7@gmail.com</a></p>
   </section>
 
   <footer>
-    <p>&copy; <span id="year"></span> Siti Sabina Musa</p>
+    <span>&copy; <span id="year"></span> Siti Sabina Musa</span>
+    <a href="#top">Back to top</a>
   </footer>
 
 </div>
-<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+
+<script>
+  document.getElementById("year").textContent=new Date().getFullYear();
+  var nav=document.getElementById("nav");
+  addEventListener("scroll",function(){
+    nav.classList.toggle("scrolled",scrollY>8);
+  },{passive:true});
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+</script>
 </body>
 </html>
