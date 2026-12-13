@@ -130,6 +130,14 @@
     margin-top:14px;font-size:14px;letter-spacing:.03em;color:var(--soft);
     font-family:"Fraunces",Georgia,serif;font-style:italic;
   }
+  .cat-gallery{
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));
+    gap:12px;margin:4px 0 28px;
+  }
+  .cat-gallery img{
+    width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;
+    box-shadow:0 8px 20px -14px rgba(92,34,48,.45);
+  }
   .closing{color:var(--soft);}
   .note{
     background:var(--accent-soft);border:1px solid var(--line);
@@ -206,6 +214,13 @@
     <div class="cats">
       <figure class="cat"><img src="assets/okinawa.png" alt="Okinawa, an orange cat"><figcaption>Okinawa</figcaption></figure>
       <figure class="cat"><img src="assets/onigiri.png" alt="Onigiri, a black cat"><figcaption>Onigiri</figcaption></figure>
+    </div>
+    <div class="cat-gallery">
+      <img src="assets/gallery/g1_both_window.jpg" alt="Okinawa and Onigiri by the window" loading="lazy">
+      <img src="assets/gallery/g2_both_litter.jpg" alt="Okinawa and Onigiri together" loading="lazy">
+      <img src="assets/gallery/g3_onigiri_selfie.jpg" alt="Onigiri up close" loading="lazy">
+      <img src="assets/gallery/g4_okinawa_lookup.jpg" alt="Okinawa looking up" loading="lazy">
+      <img src="assets/gallery/g5_okinawa_laptop.jpg" alt="Okinawa by the laptop" loading="lazy">
     </div>
     <p class="closing">May Allah guide us all.<br>Seeking for forgiveness. Always.</p>
   </section>
