@@ -5,27 +5,28 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Siti Sabina Musa</title>
 <meta name="description" content="Siti Sabina Musa, former Advocate and Solicitor now in research and academia, reading for a Master of Comparative Laws at IIUM.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --ink:#1b1b1a;
-    --soft:#56534c;
-    --faint:#8a857b;
-    --paper:#faf8f3;
-    --panel:#f4f0e7;
-    --line:#e4ded2;
-    --accent:#1f4857;
-    --accent-deep:#16343f;
-    --accent-soft:#eef0ec;
+    --ink:#201c1b;
+    --soft:#57504d;
+    --faint:#8a817d;
+    --paper:#faf7f3;
+    --line:#e6ddd4;
+    --accent:#7a2e3b;
+    --accent-deep:#5c2230;
+    --accent-soft:#f3ebe6;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{
     margin:0;
     background:
-      radial-gradient(1200px 600px at 100% -10%, #fffdf8 0%, rgba(255,253,248,0) 60%),
+      radial-gradient(1200px 620px at 100% -10%, #fffdf9 0%, rgba(255,253,249,0) 62%),
       var(--paper);
     color:var(--ink);
     font-family:"Inter",system-ui,-apple-system,sans-serif;
@@ -41,13 +42,13 @@
   nav{
     position:sticky;top:0;z-index:40;
     backdrop-filter:saturate(1.2) blur(8px);
-    background:rgba(250,248,243,.78);
+    background:rgba(250,247,243,.8);
     border-bottom:1px solid transparent;
     transition:border-color .3s ease;
   }
   nav.scrolled{border-bottom-color:var(--line);}
   .nav-inner{
-    max-width:760px;margin:0 auto;padding:16px 28px;
+    max-width:780px;margin:0 auto;padding:16px 28px;
     display:flex;align-items:center;justify-content:space-between;gap:16px;
   }
   .nav-name{
@@ -62,29 +63,35 @@
     transition:color .2s ease;
   }
   .nav-links a:hover{color:var(--accent);}
-  .wrap{max-width:760px;margin:0 auto;padding:0 28px;}
+  .wrap{max-width:780px;margin:0 auto;padding:0 28px;}
 
-  header{padding:88px 0 48px;}
+  header{
+    padding:80px 0 50px;
+    display:flex;align-items:center;gap:52px;
+  }
+  .intro{flex:1;min-width:0;}
   .eyebrow{
     font-size:13px;letter-spacing:.16em;text-transform:uppercase;
     color:var(--accent);font-weight:600;margin:0 0 20px;
   }
   h1{
     font-family:"Fraunces",Georgia,serif;
-    font-weight:500;font-size:clamp(42px,8vw,66px);
-    line-height:1.02;letter-spacing:-.015em;margin:0 0 22px;
+    font-weight:500;font-size:clamp(40px,7vw,60px);
+    line-height:1.03;letter-spacing:-.015em;margin:0 0 22px;
   }
-  .role{font-size:20px;color:var(--soft);margin:0;max-width:40ch;}
+  .role{font-size:19px;color:var(--soft);margin:0;max-width:42ch;}
+  .portrait{flex:none;width:280px;}
+  .portrait img{
+    width:100%;aspect-ratio:4/5;object-fit:cover;
+    border-radius:16px;display:block;
+    box-shadow:0 18px 40px -18px rgba(92,34,48,.45);
+    outline:1px solid var(--line);outline-offset:6px;
+  }
 
   section{padding:52px 0;position:relative;}
   section + section{border-top:1px solid var(--line);}
-  .sec-label{
-    display:flex;align-items:baseline;gap:12px;margin:0 0 24px;
-  }
-  .sec-num{
-    font-family:"Fraunces",Georgia,serif;font-style:italic;
-    font-size:15px;color:var(--faint);
-  }
+  .sec-label{display:flex;align-items:baseline;gap:12px;margin:0 0 24px;}
+  .sec-num{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:15px;color:var(--faint);}
   .sec-label h2{
     font-family:"Fraunces",Georgia,serif;font-weight:500;
     font-size:15px;letter-spacing:.05em;text-transform:uppercase;
@@ -94,16 +101,14 @@
   p:last-child{margin-bottom:0;}
   .lead{font-size:19px;}
   .lead::first-letter{
-    font-family:"Fraunces",Georgia,serif;
-    font-weight:500;
+    font-family:"Fraunces",Georgia,serif;font-weight:500;
     float:left;font-size:64px;line-height:.82;
     padding:6px 12px 0 0;color:var(--accent);
   }
 
   ul.interests{
     list-style:none;margin:0;padding:0;
-    display:grid;grid-template-columns:1fr 1fr;
-    gap:0 36px;
+    display:grid;grid-template-columns:1fr 1fr;gap:0 36px;
   }
   ul.interests li{
     padding:15px 0;border-bottom:1px solid var(--line);
@@ -111,7 +116,7 @@
   }
   ul.interests li::before{
     content:"";width:6px;height:6px;border-radius:50%;
-    background:var(--accent);flex:none;opacity:.7;
+    background:var(--accent);flex:none;opacity:.75;
   }
 
   .note{
@@ -137,9 +142,13 @@
   .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
   .reveal.in{opacity:1;transform:none;}
 
-  @media (max-width:560px){
+  @media (max-width:640px){
     body{font-size:17px;}
-    header{padding:60px 0 36px;}
+    header{
+      flex-direction:column;align-items:flex-start;
+      gap:30px;padding:52px 0 34px;
+    }
+    .portrait{width:200px;order:-1;}
     .nav-links{display:none;}
     ul.interests{grid-template-columns:1fr;}
   }
@@ -167,9 +176,14 @@
 <div class="wrap" id="top">
 
   <header>
-    <p class="eyebrow">Research, Writing &amp; Knowledge Sharing</p>
-    <h1>Siti Sabina Musa</h1>
-    <p class="role">Former Advocate and Solicitor who has transitioned into research and academia. Currently reading for a Master of Comparative Laws at IIUM.</p>
+    <div class="intro">
+      <p class="eyebrow">Research, Writing &amp; Knowledge Sharing</p>
+      <h1>Siti Sabina Musa</h1>
+      <p class="role">Former Advocate and Solicitor who has transitioned into research and academia. Currently reading for a Master of Comparative Laws at IIUM.</p>
+    </div>
+    <div class="portrait">
+      <img src="assets/portrait.jpg" alt="Siti Sabina Musa">
+    </div>
   </header>
 
   <section id="about" class="reveal">
@@ -213,9 +227,7 @@
 <script>
   document.getElementById("year").textContent=new Date().getFullYear();
   var nav=document.getElementById("nav");
-  addEventListener("scroll",function(){
-    nav.classList.toggle("scrolled",scrollY>8);
-  },{passive:true});
+  addEventListener("scroll",function(){nav.classList.toggle("scrolled",scrollY>8);},{passive:true});
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target);} });
   },{threshold:.12});
