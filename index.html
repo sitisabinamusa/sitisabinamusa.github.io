@@ -119,6 +119,18 @@
     background:var(--accent);flex:none;opacity:.75;
   }
 
+  .cats{display:flex;gap:30px;margin:26px 0 24px;}
+  .cat{margin:0;text-align:center;}
+  .cat img{
+    width:116px;height:116px;border-radius:50%;object-fit:cover;display:block;
+    box-shadow:0 10px 24px -12px rgba(92,34,48,.5);
+    outline:1px solid var(--line);outline-offset:4px;
+  }
+  .cat figcaption{
+    margin-top:14px;font-size:14px;letter-spacing:.03em;color:var(--soft);
+    font-family:"Fraunces",Georgia,serif;font-style:italic;
+  }
+  .closing{color:var(--soft);}
   .note{
     background:var(--accent-soft);border:1px solid var(--line);
     border-radius:12px;padding:20px 22px;color:var(--soft);font-size:16.5px;
@@ -190,7 +202,12 @@
     <div class="sec-label"><span class="sec-num">01</span><h2>About</h2></div>
     <p class="lead">Just a humble servant of Allah with a passion for seeking and sharing knowledge. IIUM is my alma mater, where I earned my Bachelor of Laws (LLB Hons) and where I am now reading for a Master of Comparative Laws, surrounded by wonderful friends, lecturers, and colleagues.</p>
     <p>Alongside my studies I teach law subjects as a course instructor at IIUM Academy, and I work with my esteemed lecturers as a research assistant. As I settle into this postgraduate journey, my interest now rests mainly in Constitutional and Administrative law.</p>
-    <p>I also have two devoted research assistants working under me, Oki and Oni, my hardworking orange and black cats. May Allah guide us all, and may He forgive us always.</p>
+    <p>I also have two devoted research assistants working under me, Okinawa and Onigiri.</p>
+    <div class="cats">
+      <figure class="cat"><img src="assets/okinawa.png" alt="Okinawa, an orange cat"><figcaption>Okinawa</figcaption></figure>
+      <figure class="cat"><img src="assets/onigiri.png" alt="Onigiri, a black cat"><figcaption>Onigiri</figcaption></figure>
+    </div>
+    <p class="closing">May Allah guide us all.<br>Seeking for forgiveness. Always.</p>
   </section>
 
   <section id="study" class="reveal">
