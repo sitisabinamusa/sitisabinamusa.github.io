@@ -9,101 +9,143 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
- :root{--ink:#1a1a1a;--soft:#5f5f5f;--faint:#8c8c8c;--paper:#f8f8f7;--line:#e4e4e2;--accent:#333;--accent-deep:#111;--accent-soft:#efefed;}
+ :root{--ink:#1a1a1a;--soft:#5f5f5f;--faint:#8c8c8c;--paper:#f8f8f7;--line:#e4e4e2;--accent:#333;--accent-deep:#111;--accent-soft:#efefed;--teal:#11b4ba;--teal-deep:#0c8f94;}
  *{box-sizing:border-box;} html{scroll-behavior:smooth;}
- body{margin:0;position:relative;
-   background:radial-gradient(820px 480px at 94% -6%,rgba(0,0,0,.05),transparent 62%),radial-gradient(680px 520px at -8% 108%,rgba(0,0,0,.04),transparent 60%),var(--paper);
-   color:var(--ink);font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;}
- body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
-   background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:24px 24px;opacity:.6;
-   -webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%);}
- .topbar-accent{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#1a1a1a,#666);z-index:50;}
+ body{margin:0;position:relative;background:radial-gradient(820px 480px at 94% -6%,rgba(0,0,0,.05),transparent 62%),radial-gradient(680px 520px at -8% 108%,rgba(17,180,186,.07),transparent 60%),var(--paper);color:var(--ink);font-family:"Inter",system-ui,-apple-system,sans-serif;font-size:18px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:24px 24px;opacity:.55;-webkit-mask-image:linear-gradient(180deg,#000,transparent 55%);mask-image:linear-gradient(180deg,#000,transparent 55%);}
+ .topbar-accent{position:fixed;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#1a1a1a 40%,var(--teal));z-index:50;}
  nav{position:sticky;top:0;z-index:40;backdrop-filter:saturate(1.1) blur(8px);background:rgba(248,248,247,.82);border-bottom:1px solid transparent;transition:border-color .3s;}
  nav.scrolled{border-bottom-color:var(--line);}
  .nav-inner{max-width:780px;margin:0 auto;padding:16px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px;}
  .nav-name{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:18px;color:var(--ink);text-decoration:none;}
- .nav-links{display:flex;gap:26px;} .nav-links a{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);text-decoration:none;font-weight:500;transition:color .2s;} .nav-links a:hover{color:var(--accent);}
+ .nav-links{display:flex;gap:22px;} .nav-links a{font-size:13px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);text-decoration:none;font-weight:500;transition:color .2s;} .nav-links a:hover{color:var(--teal-deep);}
  .wrap{max-width:780px;margin:0 auto;padding:0 28px;position:relative;z-index:1;}
- header{padding:80px 0 50px;display:flex;align-items:center;gap:52px;position:relative;}
- header::before{content:"";position:absolute;top:-40px;right:-150px;width:460px;height:460px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%20viewBox%3D%270%200%20600%20600%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23333333%27%20stroke-width%3D%271%27%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%2740%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%2766%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%2792%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27118%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27144%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27170%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27196%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27222%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27248%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27274%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.16;z-index:-1;
-   -webkit-mask-image:radial-gradient(circle at 60% 40%,#000,transparent 70%);mask-image:radial-gradient(circle at 60% 40%,#000,transparent 70%);}
+ header{padding:72px 0 44px;display:flex;align-items:center;gap:52px;position:relative;}
+ header::before{content:"";position:absolute;top:-40px;right:-150px;width:460px;height:460px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27600%27%20height%3D%27600%27%20viewBox%3D%270%200%20600%20600%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23333333%27%20stroke-width%3D%271%27%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%2740%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%2766%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%2792%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27118%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27144%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27170%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27196%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27222%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27248%27/%3E%3Ccircle%20cx%3D%27300%27%20cy%3D%27300%27%20r%3D%27274%27/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.16;z-index:-1;-webkit-mask-image:radial-gradient(circle at 60% 40%,#000,transparent 70%);mask-image:radial-gradient(circle at 60% 40%,#000,transparent 70%);}
  .intro{flex:1;min-width:0;}
  .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 20px;}
  h1{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:clamp(40px,7vw,60px);line-height:1.03;letter-spacing:-.015em;margin:0 0 22px;}
  .role{font-size:19px;color:var(--soft);margin:0;max-width:42ch;}
- .portrait{flex:none;width:280px;} .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block;box-shadow:0 18px 40px -18px rgba(0,0,0,.4);outline:1px solid var(--line);outline-offset:6px;}
- section{padding:52px 0;} section + section{border-top:1px solid var(--line);}
+ .portrait{flex:none;width:280px;} .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block;box-shadow:0 18px 40px -18px rgba(0,0,0,.4);outline:1px solid var(--line);outline-offset:6px;cursor:zoom-in;transition:transform .3s,box-shadow .3s;}
+ .portrait img:hover{transform:translateY(-3px);box-shadow:0 24px 50px -18px rgba(0,0,0,.5);}
+ .quote{max-width:640px;margin:8px auto 0;text-align:center;padding:22px 0 6px;}
+ .q-ar{font-family:"Amiri",serif;font-size:clamp(24px,4.6vw,32px);line-height:1.7;color:var(--ink);margin:0 0 14px;}
+ .quote blockquote{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:clamp(20px,3.2vw,26px);line-height:1.4;color:var(--ink);margin:0;}
+ .quote blockquote::before{content:"\201C";color:var(--teal);font-size:1.1em;line-height:0;vertical-align:-0.15em;margin-right:.04em;}
+ .quote blockquote::after{content:"\201D";color:var(--teal);font-size:1.1em;line-height:0;vertical-align:-0.15em;margin-left:.04em;}
+ .quote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);}
+ section{padding:50px 0;} section + section{border-top:1px solid var(--line);}
  .sec-label{display:flex;align-items:center;gap:12px;margin:0 0 24px;}
- .sec-label::before{content:"";width:8px;height:8px;background:var(--accent);transform:rotate(45deg);flex:none;opacity:.85;}
+ .sec-label::before{content:"";width:8px;height:8px;background:var(--teal);transform:rotate(45deg);flex:none;}
  .sec-num{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:15px;color:var(--faint);}
  .sec-label h2{font-family:"Fraunces",Georgia,serif;font-weight:500;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin:0;}
  p{margin:0 0 18px;} p:last-child{margin-bottom:0;}
  section p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;}
- .lead{font-size:19px;} .lead::first-letter{font-family:"Fraunces",Georgia,serif;font-weight:500;float:left;font-size:64px;line-height:.82;padding:6px 12px 0 0;color:var(--accent);}
+ .lead{font-size:19px;} .lead::first-letter{font-family:"Fraunces",Georgia,serif;font-weight:500;float:left;font-size:64px;line-height:.82;padding:6px 12px 0 0;color:var(--teal-deep);}
  .closing{color:var(--soft);text-align:left;}
  .cats{display:flex;gap:30px;margin:26px 0 20px;} .cat{margin:0;text-align:center;}
- .cat img{width:116px;height:116px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);outline:1px solid var(--line);outline-offset:4px;}
+ .cat img{width:116px;height:116px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);outline:1px solid var(--line);outline-offset:4px;cursor:zoom-in;transition:transform .25s,box-shadow .25s;}
+ .cat img:hover{transform:scale(1.05);box-shadow:0 14px 30px -12px rgba(0,0,0,.5);}
  .cat figcaption{margin-top:14px;font-size:14px;color:var(--soft);font-family:"Fraunces",Georgia,serif;font-style:italic;}
  .cat-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 28px;}
- .cat-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;box-shadow:0 8px 20px -14px rgba(0,0,0,.35);}
+ .cat-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;box-shadow:0 8px 20px -14px rgba(0,0,0,.35);cursor:zoom-in;transition:transform .25s,box-shadow .25s;}
+ .cat-gallery img:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 16px 30px -14px rgba(0,0,0,.45);}
  .note{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:20px 22px;color:var(--soft);font-size:16.5px;text-align:left;}
  ul.areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px;}
- ul.areas li{padding:15px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;}
- ul.areas li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);opacity:.75;flex:none;}
- a.mail{display:inline-block;font-size:21px;color:var(--accent);text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:3px;font-weight:500;transition:border-color .2s;} a.mail:hover{border-color:var(--accent);}
+ ul.areas li{padding:15px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:12px;transition:padding-left .2s;}
+ ul.areas li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);flex:none;}
+ ul.areas li:hover{padding-left:6px;}
+ .now-list{list-style:none;margin:0;padding:0;}
+ .now-list li{display:flex;gap:18px;padding:13px 0;border-bottom:1px solid var(--line);}
+ .now-list li:last-child{border-bottom:0;}
+ .now-k{flex:none;width:130px;font-family:"Fraunces",Georgia,serif;font-style:italic;color:var(--teal-deep);font-size:16px;}
+ .now-val{color:var(--soft);}
+ .now-note{margin-top:16px;font-size:13px;color:var(--faint);}
+ a.mail{display:inline-block;font-size:21px;color:var(--accent);text-decoration:none;border-bottom:2px solid var(--line);padding-bottom:3px;font-weight:500;transition:border-color .2s;} a.mail:hover{border-color:var(--teal);}
  footer{padding:40px 0 72px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;}
  .flagcounter{margin-bottom:22px;} .flagcounter img{display:block;border-radius:6px;}
- .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;} .foot-row a{color:var(--faint);text-decoration:none;} .foot-row a:hover{color:var(--accent);}
- @media (max-width:640px){body{font-size:17px;} header{flex-direction:column;align-items:flex-start;gap:30px;padding:52px 0 34px;} .portrait{width:200px;order:-1;} .nav-links{display:none;} ul.areas{grid-template-columns:1fr;} .cat-gallery{grid-template-columns:repeat(2,1fr);}}
- @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
+ .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;} .foot-row a{color:var(--faint);text-decoration:none;} .foot-row a:hover{color:var(--teal-deep);}
+ .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease;} .reveal.in{opacity:1;transform:none;}
+ .lb{position:fixed;inset:0;background:rgba(18,18,18,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out;}
+ .lb.open{display:flex;} .lb img{max-width:92vw;max-height:92vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);}
+ @media (max-width:640px){body{font-size:17px;} header{flex-direction:column;align-items:flex-start;gap:30px;padding:48px 0 30px;} .portrait{width:200px;order:-1;} .nav-links{display:none;} ul.areas{grid-template-columns:1fr;} .cat-gallery{grid-template-columns:repeat(2,1fr);} .now-k{width:96px;}}
+ @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;} html{scroll-behavior:auto;}}
 </style>
 </head>
 <body>
 <div class="topbar-accent"></div>
 <nav id="nav"><div class="nav-inner"><a class="nav-name" href="#top">Siti Sabina Musa</a>
-<div class="nav-links"><a href="#about">About</a><a href="#study">Study</a><a href="#writing">Writing</a><a href="#contact">Contact</a></div></div></nav>
+<div class="nav-links"><a href="#about">About</a><a href="#now">Now</a><a href="#study">Study</a><a href="#writing">Writing</a><a href="#contact">Contact</a></div></div></nav>
 <div class="wrap" id="top">
  <header><div class="intro">
    <p class="eyebrow">Research, Writing &amp; Knowledge Sharing</p>
    <h1>Siti Sabina Musa</h1>
    <p class="role">Former Advocate and Solicitor who has transitioned into research and academia. Currently reading for a Master of Comparative Laws at IIUM.</p>
- </div><div class="portrait"><img src="assets/portrait.jpg" alt="Siti Sabina Musa"></div></header>
- <section id="about"><div class="sec-label"><span class="sec-num">01</span><h2>About</h2></div>
+ </div><div class="portrait"><img class="zoom" src="assets/portrait.jpg" alt="Siti Sabina Musa"></div></header>
+
+ <div class="quote reveal">
+   <p class="q-ar" dir="rtl" lang="ar">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلّ مُسْلِمٍ</p>
+   <blockquote>Seeking knowledge is an obligation upon every Muslim</blockquote>
+   <cite>Prophet Muhammad ﷺ &middot; Sunan Ibn Majah 224</cite>
+ </div>
+
+ <section id="about" class="reveal"><div class="sec-label"><span class="sec-num">01</span><h2>About</h2></div>
    <p class="lead">Just a humble servant of Allah, with a passion for seeking, acquiring and sharing knowledge.</p>
    <p>International Islamic University Malaysia (IIUM) is my alma mater, where I earned my Bachelor of Laws (LL.B. (Hons.)) and where I am currently pursuing a Master of Comparative Laws. It is also where I have had the privilege of growing intellectually and personally, surrounded by wonderful friends, lecturers and colleagues.</p>
    <p>Alongside my postgraduate studies, I serve as a Course Instructor at IIUM Academy of Graduate and Professional Studies, teaching law subjects, and work alongside distinguished academics as a Research Assistant. As I continue this postgraduate journey, my academic interests lie primarily in Constitutional Law and Administrative Law, particularly in exploring the relationship between law, governance and justice.</p>
    <p>Having grown up with little, in circumstances that were far from easy, I have learned never to take the privilege of education and knowledge for granted. It has shaped my appreciation for learning and strengthened my aspiration to continuously deepen my understanding of the law, contribute to academic discourse and, in my own capacity, make meaningful contributions towards the betterment of society. I believe that knowledge should not merely be acquired, but also shared and put to meaningful use for the benefit of others.</p>
    <p>Beyond academia and professional commitments, I remain a lifelong student, always eager to learn, exchange ideas and engage with different perspectives.</p>
    <p>I also happen to have two very devoted research assistants working under me, Okinawa and Onigiri. They may not contribute much to my research, but they certainly excel at supervising my working hours.</p>
-   <div class="cats"><figure class="cat"><img src="assets/okinawa.png" alt="Okinawa, a black cat"><figcaption>Okinawa</figcaption></figure><figure class="cat"><img src="assets/onigiri.png" alt="Onigiri, a ginger cat"><figcaption>Onigiri</figcaption></figure></div>
+   <div class="cats"><figure class="cat"><img class="zoom" src="assets/okinawa.png" alt="Okinawa, a black cat"><figcaption>Okinawa</figcaption></figure><figure class="cat"><img class="zoom" src="assets/onigiri.png" alt="Onigiri, a ginger cat"><figcaption>Onigiri</figcaption></figure></div>
    <div class="cat-gallery">
-     <img src="assets/gallery/g1_both_window.jpg" alt="Okinawa and Onigiri by the window" loading="lazy">
-     <img src="assets/gallery/g3_onigiri_selfie.jpg" alt="Onigiri up close" loading="lazy">
-     <img src="assets/gallery/g4_okinawa_lookup.jpg" alt="Okinawa looking up" loading="lazy">
-     <img src="assets/gallery/g6_onigiri_lounge.jpg" alt="Onigiri lounging on the cat tree" loading="lazy">
-     <img src="assets/gallery/g5_okinawa_laptop.jpg" alt="Okinawa by the laptop" loading="lazy">
-     <img src="assets/gallery/g2_both_litter.jpg" alt="Okinawa and Onigiri together" loading="lazy">
+     <img class="zoom" src="assets/gallery/g1_both_window.jpg" alt="Okinawa and Onigiri by the window" loading="lazy">
+     <img class="zoom" src="assets/gallery/g3_onigiri_selfie.jpg" alt="Onigiri up close" loading="lazy">
+     <img class="zoom" src="assets/gallery/g4_okinawa_lookup.jpg" alt="Okinawa looking up" loading="lazy">
+     <img class="zoom" src="assets/gallery/g6_onigiri_lounge.jpg" alt="Onigiri lounging on the cat tree" loading="lazy">
+     <img class="zoom" src="assets/gallery/g5_okinawa_laptop.jpg" alt="Okinawa by the laptop" loading="lazy">
+     <img class="zoom" src="assets/gallery/g2_both_litter.jpg" alt="Okinawa and Onigiri together" loading="lazy">
    </div>
    <p class="closing">May Allah guide us all.<br>Seeking for forgiveness. Always.</p>
  </section>
- <section id="study"><div class="sec-label"><span class="sec-num">02</span><h2>Areas of Study</h2></div>
+
+ <section id="now" class="reveal"><div class="sec-label"><span class="sec-num">02</span><h2>Now</h2></div>
+   <p>A short snapshot of what I am focused on at the moment.</p>
+   <ul class="now-list">
+     <li><span class="now-k">Teaching</span><span class="now-val">Introduction to Law at IIUM Academy</span></li>
+     <li><span class="now-k">Researching</span><span class="now-val">A comparative study of the royal prerogative in the United Kingdom and Malaysia</span></li>
+     <li><span class="now-k">Reading</span><span class="now-val">Usually several at once, mostly in constitutional and administrative law</span></li>
+   </ul>
+   <p class="now-note">Last updated December 2026</p>
+ </section>
+
+ <section id="study" class="reveal"><div class="sec-label"><span class="sec-num">03</span><h2>Areas of Study</h2></div>
    <ul class="areas"><li>Comparative Law</li><li>Comparative Constitutional Law</li><li>International Law of the Sea</li><li>Islamic Law of Evidence</li><li>Cyber Law</li><li>Penology</li></ul></section>
- <section id="writing"><div class="sec-label"><span class="sec-num">03</span><h2>Writing</h2></div>
+
+ <section id="writing" class="reveal"><div class="sec-label"><span class="sec-num">04</span><h2>Writing</h2></div>
    <p class="note">Published and accepted work will be listed here as it becomes available.</p></section>
- <section id="contact"><div class="sec-label"><span class="sec-num">04</span><h2>Contact</h2></div>
+
+ <section id="contact" class="reveal"><div class="sec-label"><span class="sec-num">05</span><h2>Contact</h2></div>
    <p>I am always glad to connect with students, researchers, and anyone with an interest in the law. Please feel free to write to me.</p>
    <p><a class="mail" href="mailto:sabina.mys7@gmail.com">sabina.mys7@gmail.com</a></p></section>
+
  <footer>
    <div class="flagcounter"><a href="https://info.flagcounter.com/u3tj"><img src="https://s05.flagcounter.com/count2/u3tj/bg_FFFFFF/txt_000000/border_CCCCCC/columns_2/maxflags_10/viewers_0/labels_0/pageviews_0/flags_0/percent_0/" alt="Flag Counter" border="0"></a></div>
    <div class="foot-row"><span>&copy; <span id="year"></span> Siti Sabina Musa</span><a href="#top">Back to top</a></div>
  </footer>
 </div>
+<div class="lb" id="lb"><img src="" alt=""></div>
 <script>
  document.getElementById("year").textContent=new Date().getFullYear();
  var nav=document.getElementById("nav");
  addEventListener("scroll",function(){nav.classList.toggle("scrolled",scrollY>8);},{passive:true});
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+ document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
+ var lb=document.getElementById("lb"),lbimg=lb.querySelector("img");
+ document.querySelectorAll("img.zoom").forEach(function(im){im.addEventListener("click",function(){lbimg.src=im.src;lb.classList.add("open");});});
+ lb.addEventListener("click",function(){lb.classList.remove("open");lbimg.src="";});
+ addEventListener("keydown",function(e){if(e.key==="Escape"){lb.classList.remove("open");}});
 </script>
 </body>
 </html>
