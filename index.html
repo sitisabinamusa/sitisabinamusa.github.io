@@ -46,7 +46,7 @@
  .cats{display:flex;gap:30px;margin:26px 0 20px;} .cat{margin:0;text-align:center;}
  .cat img{width:116px;height:116px;border-radius:50%;object-fit:cover;display:block;box-shadow:0 10px 24px -12px rgba(0,0,0,.4);outline:1px solid var(--line);outline-offset:4px;}
  .cat figcaption{margin-top:14px;font-size:14px;color:var(--soft);font-family:"Fraunces",Georgia,serif;font-style:italic;}
- .cat-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px;margin:4px 0 28px;}
+ .cat-gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 28px;}
  .cat-gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;box-shadow:0 8px 20px -14px rgba(0,0,0,.35);}
  .note{background:var(--accent-soft);border:1px solid var(--line);border-radius:12px;padding:20px 22px;color:var(--soft);font-size:16.5px;text-align:left;}
  ul.areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 36px;}
@@ -56,7 +56,7 @@
  footer{padding:40px 0 72px;border-top:1px solid var(--line);color:var(--faint);font-size:14px;}
  .flagcounter{margin-bottom:22px;} .flagcounter img{display:block;border-radius:6px;}
  .foot-row{display:flex;justify-content:space-between;align-items:center;gap:16px;} .foot-row a{color:var(--faint);text-decoration:none;} .foot-row a:hover{color:var(--accent);}
- @media (max-width:640px){body{font-size:17px;} header{flex-direction:column;align-items:flex-start;gap:30px;padding:52px 0 34px;} .portrait{width:200px;order:-1;} .nav-links{display:none;} ul.areas{grid-template-columns:1fr;}}
+ @media (max-width:640px){body{font-size:17px;} header{flex-direction:column;align-items:flex-start;gap:30px;padding:52px 0 34px;} .portrait{width:200px;order:-1;} .nav-links{display:none;} ul.areas{grid-template-columns:1fr;} .cat-gallery{grid-template-columns:repeat(2,1fr);}}
  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto;}}
 </style>
 </head>
@@ -80,10 +80,11 @@
    <div class="cats"><figure class="cat"><img src="assets/okinawa.png" alt="Okinawa, a black cat"><figcaption>Okinawa</figcaption></figure><figure class="cat"><img src="assets/onigiri.png" alt="Onigiri, a ginger cat"><figcaption>Onigiri</figcaption></figure></div>
    <div class="cat-gallery">
      <img src="assets/gallery/g1_both_window.jpg" alt="Okinawa and Onigiri by the window" loading="lazy">
-     <img src="assets/gallery/g2_both_litter.jpg" alt="Okinawa and Onigiri together" loading="lazy">
      <img src="assets/gallery/g3_onigiri_selfie.jpg" alt="Onigiri up close" loading="lazy">
      <img src="assets/gallery/g4_okinawa_lookup.jpg" alt="Okinawa looking up" loading="lazy">
+     <img src="assets/gallery/g6_onigiri_lounge.jpg" alt="Onigiri lounging on the cat tree" loading="lazy">
      <img src="assets/gallery/g5_okinawa_laptop.jpg" alt="Okinawa by the laptop" loading="lazy">
+     <img src="assets/gallery/g2_both_litter.jpg" alt="Okinawa and Onigiri together" loading="lazy">
    </div>
    <p class="closing">May Allah guide us all.<br>Seeking for forgiveness. Always.</p>
  </section>
