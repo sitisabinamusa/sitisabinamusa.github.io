@@ -31,11 +31,17 @@
  .portrait{flex:none;width:280px;} .portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:16px;display:block;box-shadow:0 18px 40px -18px rgba(0,0,0,.4);outline:1px solid var(--line);outline-offset:6px;cursor:zoom-in;transition:transform .3s,box-shadow .3s;}
  .portrait img:hover{transform:translateY(-3px);box-shadow:0 24px 50px -18px rgba(0,0,0,.5);}
  .quote{max-width:640px;margin:8px auto 0;text-align:center;padding:22px 0 6px;}
+ .q-stage{position:relative;}
+ .q-item{position:absolute;left:0;right:0;top:0;opacity:0;transition:opacity .9s ease;display:flex;flex-direction:column;justify-content:center;pointer-events:none;}
+ .q-item.active{opacity:1;pointer-events:auto;}
  .q-ar{font-family:"Amiri",serif;font-size:clamp(24px,4.6vw,32px);line-height:1.7;color:var(--ink);margin:0 0 14px;}
  .quote blockquote{font-family:"Fraunces",Georgia,serif;font-style:italic;font-size:clamp(20px,3.2vw,26px);line-height:1.4;color:var(--ink);margin:0;}
  .quote blockquote::before{content:"\201C";color:var(--teal);font-size:1.1em;line-height:0;vertical-align:-0.15em;margin-right:.04em;}
  .quote blockquote::after{content:"\201D";color:var(--teal);font-size:1.1em;line-height:0;vertical-align:-0.15em;margin-left:.04em;}
  .quote cite{display:block;margin-top:14px;font-style:normal;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--faint);}
+ .q-dots{display:flex;gap:9px;justify-content:center;margin-top:20px;}
+ .q-dot{width:8px;height:8px;border-radius:50%;border:0;background:var(--line);cursor:pointer;padding:0;transition:background .2s,transform .2s;}
+ .q-dot.active{background:var(--teal);transform:scale(1.25);}
  section{padding:50px 0;} section + section{border-top:1px solid var(--line);}
  .sec-label{display:flex;align-items:center;gap:12px;margin:0 0 24px;}
  .sec-label::before{content:"";width:8px;height:8px;background:var(--teal);transform:rotate(45deg);flex:none;}
@@ -71,7 +77,7 @@
  .lb{position:fixed;inset:0;background:rgba(18,18,18,.92);display:none;align-items:center;justify-content:center;z-index:100;padding:24px;cursor:zoom-out;}
  .lb.open{display:flex;} .lb img{max-width:92vw;max-height:92vh;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6);}
  @media (max-width:640px){body{font-size:17px;} header{flex-direction:column;align-items:flex-start;gap:30px;padding:48px 0 30px;} .portrait{width:200px;order:-1;} .nav-links{display:none;} ul.areas{grid-template-columns:1fr;} .cat-gallery{grid-template-columns:repeat(2,1fr);} .now-k{width:96px;}}
- @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;} html{scroll-behavior:auto;}}
+ @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none;} .q-item{transition:none;} html{scroll-behavior:auto;}}
 </style>
 </head>
 <body>
@@ -86,9 +92,26 @@
  </div><div class="portrait"><img class="zoom" src="assets/portrait.jpg" alt="Siti Sabina Musa"></div></header>
 
  <div class="quote reveal">
-   <p class="q-ar" dir="rtl" lang="ar">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلّ مُسْلِمٍ</p>
-   <blockquote>Seeking knowledge is an obligation upon every Muslim</blockquote>
-   <cite>Prophet Muhammad ﷺ &middot; Sunan Ibn Majah 224</cite>
+   <div class="q-stage" id="qstage">
+     <div class="q-item active">
+       <p class="q-ar" dir="rtl" lang="ar">طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلّ مُسْلِمٍ</p>
+       <blockquote>Seeking knowledge is an obligation upon every Muslim</blockquote>
+       <cite>Prophet Muhammad ﷺ &middot; Sunan Ibn Majah 224</cite>
+     </div>
+     <div class="q-item">
+       <p class="q-ar" dir="rtl" lang="ar">ٱقْرأْ بِٱسْمِ رَبِّكَ</p>
+       <blockquote>Read in the Name of your Lord</blockquote>
+       <cite>Surah Al-&lsquo;Alaq 96:1</cite>
+     </div>
+     <div class="q-item">
+       <blockquote>Study for the women who couldn&rsquo;t.</blockquote>
+     </div>
+   </div>
+   <div class="q-dots" id="qdots">
+     <button class="q-dot active" aria-label="Quote 1"></button>
+     <button class="q-dot" aria-label="Quote 2"></button>
+     <button class="q-dot" aria-label="Quote 3"></button>
+   </div>
  </div>
 
  <section id="about" class="reveal"><div class="sec-label"><span class="sec-num">01</span><h2>About</h2></div>
@@ -146,6 +169,21 @@
  document.querySelectorAll("img.zoom").forEach(function(im){im.addEventListener("click",function(){lbimg.src=im.src;lb.classList.add("open");});});
  lb.addEventListener("click",function(){lb.classList.remove("open");lbimg.src="";});
  addEventListener("keydown",function(e){if(e.key==="Escape"){lb.classList.remove("open");}});
+ (function(){
+   var stage=document.getElementById("qstage"); if(!stage) return;
+   var items=[].slice.call(stage.querySelectorAll(".q-item"));
+   var dots=[].slice.call(document.querySelectorAll(".q-dot"));
+   var i=0,timer;
+   function sz(){var h=0;items.forEach(function(it){h=Math.max(h,it.offsetHeight);});stage.style.height=h+"px";}
+   function show(n){items[i].classList.remove("active");if(dots[i])dots[i].classList.remove("active");i=(n+items.length)%items.length;items[i].classList.add("active");if(dots[i])dots[i].classList.add("active");}
+   function start(){timer=setInterval(function(){show(i+1);},6000);}
+   function stop(){clearInterval(timer);}
+   dots.forEach(function(d,n){d.addEventListener("click",function(){stop();show(n);start();});});
+   var q=document.querySelector(".quote");
+   q.addEventListener("mouseenter",stop); q.addEventListener("mouseleave",start);
+   addEventListener("resize",sz); addEventListener("load",sz);
+   sz(); setTimeout(sz,1200); start();
+ })();
 </script>
 </body>
 </html>
